@@ -34,9 +34,9 @@ package: build
 	codesign --verify --strict "$(APP)"
 	ditto -c -k --norsrc --noextattr --keepParent "$(APP)" ../Codex-Crew-macOS-arm64.zip
 	mkdir -p "$(STAGE)/Codex-Crew"
-	cp -R *.md Makefile .gitignore assets docs native tests tools web "$(STAGE)/Codex-Crew/"
+	cp -R .github *.md Makefile .gitignore assets docs native tests tools web "$(STAGE)/Codex-Crew/"
 	mkdir -p "$(STAGE)/Codex-Crew/windows"
-	cp windows/*.cjs windows/*.md windows/package.json windows/.gitignore "$(STAGE)/Codex-Crew/windows/"
+	cp windows/*.cjs windows/*.md windows/package*.json windows/.gitignore "$(STAGE)/Codex-Crew/windows/"
 	ditto -c -k --norsrc --noextattr --keepParent "$(STAGE)/Codex-Crew" ../Codex-Crew-source.zip
 ui:
 	bash tests/ui.sh

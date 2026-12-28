@@ -1,0 +1,65 @@
+name: Desktop installers
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['windows/**', 'web/**', '.github/workflows/installers.yml', 'assets/Icon.png']
+permissions:
+  contents: read
+concurrency:
+  group: desktop-installers
+  cancel-in-progress: true
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            script: installer
+          - os: ubuntu-24.04
+            script: linux
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: windows/package-lock.json
+      - run: node tests/scene.test.js
+      - run: npm ci --no-audit --no-fund
+        working-directory: windows
+      - run: npm run ${{ matrix.script }}
+        working-directory: windows
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.script }}
+          if-no-files-found: error
+          path: |
+            windows/dist/*.exe
+            windows/dist/*.deb
+            windows/dist/*.AppImage
+  publish:
+    needs: package
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          merge-multiple: true
+          path: packages
+      - working-directory: packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          for file in Codex-Crew-Windows-x64.exe Codex-Crew-Linux-x64.deb Codex-Crew-Linux-x64.AppImage; do test -s "$file"; done
+          dpkg-deb --info *.deb
+          sha256sum *.exe *.deb *.AppImage > SHA256SUMS.txt
+          gh release create "desktop-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" *.exe *.deb *.AppImage SHA256SUMS.txt --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest --title "Codex Crew · Windows and Linux x64 · build $GITHUB_RUN_NUMBER" --notes "Windows 11: open the EXE. Ubuntu/Debian: open the DEB with your software installer. Other Linux desktops: allow executing the AppImage, then open it. Unsigned builds. Check SHA256SUMS.txt to verify your download."

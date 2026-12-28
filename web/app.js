@@ -262,6 +262,7 @@ function render(){
  btn('To desks',()=>{cfg.focus=false;set('mode','office')},r)
  btn('Photo',photo,r)
  if(bridge)btn('Hide',()=>post('hide'),r)
+ if(window.crewHost)btn('Quit Crew',()=>post('quit'),r)
  }else{
  select('Scenario',Demo.names,index,i=>{index=i;view.action='';cfg.focus=false;start=performance.now();page=0;refresh(true)})
  select('Animation',['Follow scenario',...Art.actions],Art.actions.indexOf(view.action)+1,i=>{view.action=Art.actions[i-1]||'';refresh(true)})

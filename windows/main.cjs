@@ -215,9 +215,9 @@ function refreshTray() {
     { label: 'Connect live', click: () => command('live') },
     { label: 'Center on this display', click: () => command('center') },
     { type: 'separator' },
-    { label: 'Launch at login', type: 'checkbox', enabled: app.isPackaged,
+    ...(process.platform === 'win32' ? [{ label: 'Launch at login', type: 'checkbox', enabled: app.isPackaged,
       checked: app.isPackaged && app.getLoginItemSettings().openAtLogin,
-      click: (item) => { app.setLoginItemSettings({ openAtLogin: item.checked }); refreshTray(); } },
+      click: (item) => { app.setLoginItemSettings({ openAtLogin: item.checked }); refreshTray(); } }] : []),
     { label: 'Quit Codex Crew', click: () => app.quit() },
   ]));
 }
@@ -286,6 +286,7 @@ function operations(event, message) {
         if (object(JSON.parse(message.value))) { options = message.value; persist(); }
       } catch { /* ignore invalid settings */ }
       break;
+    case 'quit': app.quit(); break;
     case 'hide': visibility(true); break;
     case 'layout': layout(message); break;
     case 'hits':
@@ -320,7 +321,7 @@ function operations(event, message) {
 }
 
 async function create() {
-  app.setAppUserModelId(APP_ID);
+  if (process.platform === 'win32') app.setAppUserModelId(APP_ID);
   const root = app.isPackaged ? path.join(process.resourcesPath, 'crew') : path.resolve(__dirname, '..');
   savedFile = path.join(app.getPath('userData'), 'settings.json');
   try {
@@ -347,7 +348,7 @@ async function create() {
   locate = windowLocator();
   win = new BrowserWindow({
     title: 'Codex Crew', width: 180, height: 160, frame: false, transparent: true,
-    show: false, skipTaskbar: true, hasShadow: false, alwaysOnTop: true,
+    show: false, skipTaskbar: process.platform !== 'linux', hasShadow: false, alwaysOnTop: true,
     resizable: false, minimizable: false, maximizable: false, fullscreenable: false, focusable: false,
     icon,
     webPreferences: {
@@ -387,6 +388,7 @@ async function create() {
   for (const [letter,key] of Object.entries({C:'hide',O:'office',I:'toggleInspector',D:'toggleLab'}))
     globalShortcut.register('Control+Shift+'+letter,()=>command(key));
   ipcMain.on('crew:op', operations);
+  if (process.platform === 'linux') win.setVisibleOnAllWorkspaces(true);
   tray = new Tray(icon.resize({ width: 32, height: 32 }));
   tray.setToolTip('Codex Crew');
   tray.on('click', () => command('hide'));
