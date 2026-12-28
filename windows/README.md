@@ -1,4 +1,6 @@
-# Codex Crew for Windows 11
+# Codex Crew for Windows 11 and Linux
+
+[Download ready-to-use installers](../README.md#download-and-install) · [Linux and Windows build guide](../docs/installers.md)
 
 The Windows host uses Electron for the transparent overlay, tray controls and file dialogs. It loads the shared Crew canvas and starts in live mode. Find **Codex Crew** in the notification area, including its overflow menu. The tray opens the inspector, wardrobe, settings, and offline demo. It also offers a launch-at-login option after installation.
 
@@ -8,11 +10,11 @@ Use Windows 11 x64 with Node.js 24 and npm. Keep the parent `web` and `assets` d
 
 ```powershell
 cd windows
-npm install
+npm ci
 npm run demo
 ```
 
-For live mode, run `npm start`. For a per-user installer, run `npm run installer` and use `dist\Codex-Crew-Setup-0.2.0-x64.exe`. The built installer bundles the app for offline installation. It is unsigned unless signing is configured for distribution. Uninstall through **Settings → Apps → Installed apps**.
+For live mode, run `npm start`. For a per-user installer, run `npm run installer` and use `dist\Codex-Crew-Windows-x64.exe`. The built installer bundles the app for offline installation. It is unsigned unless signing is configured for distribution. Uninstall through **Settings → Apps → Installed apps**.
 
 ## Local data and placement
 
@@ -20,6 +22,6 @@ The feed reads recent `rollout-*.jsonl` files under `%USERPROFILE%\.codex\sessio
 
 Attached mode estimates the composer position using the visible Codex window bounds. If geometry is unavailable, the overlay uses the primary display corner. Floating and Office modes can be repositioned. Transparent gaps use cursor-based click-through while sprites and controls receive clicks. The renderer is sandboxed and loads only bundled resources. The app has no update client or telemetry.
 
-The source and feed were checked on macOS. The Windows overlay, native geometry, login registration, and installer still need Windows execution. The local rollout format can change. Coverage depends on Codex writing accessible rollout files under the configured location. This build command targets x64.
+The source and feed were checked on macOS. GitHub Actions builds the installer on Windows. Interactive setup, native geometry and login registration still need hands-on testing. The local rollout format can change. Coverage depends on Codex writing accessible rollout files under the configured location. This build command targets x64.
 
 Implementation references. [Electron window APIs](https://www.electronjs.org/docs/latest/api/browser-window/) · [DWM window attributes](https://learn.microsoft.com/en-us/windows/desktop/api/dwmapi/nf-dwmapi-dwmgetwindowattribute) · [NSIS packaging](https://www.electron.build/v26/docs/nsis/).

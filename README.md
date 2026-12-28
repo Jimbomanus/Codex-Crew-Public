@@ -4,13 +4,29 @@ A local pixel-art companion for Codex. The lead wears a mint-trimmed hood. Small
 
 ![Studio animation](assets/Studio.gif)
 
-[**Download for Apple Silicon**](https://github.com/Jimbomanus/Codex-Crew-Public/raw/refs/heads/main/releases/Codex-Crew-macOS-arm64.zip) · [**Download offline demo**](https://github.com/Jimbomanus/Codex-Crew-Public/raw/refs/heads/main/releases/Codex-Crew-Demo.html) · [Windows build guide](windows/README.md)
+## Download and install
 
-The demo works in a browser without Codex. The Mac app is ad-hoc signed and has not been notarized. Windows builds are unverified.
+Choose one download. The desktop packages include their runtime. You don't need npm, Node.js or a developer account.
+
+| System | Download | What to do |
+| --- | --- | --- |
+| Windows 11 x64 | [Windows installer](https://github.com/Jimbomanus/Codex-Crew-Public/releases/latest/download/Codex-Crew-Windows-x64.exe) | Open the EXE. It installs for your account and launches Crew. Look in Start or the notification area. |
+| Ubuntu / Debian x64 | [Linux package](https://github.com/Jimbomanus/Codex-Crew-Public/releases/latest/download/Codex-Crew-Linux-x64.deb) | Open the DEB with your software installer, click Install, then launch Codex Crew from Applications. |
+| Other Linux x64 | [Portable AppImage](https://github.com/Jimbomanus/Codex-Crew-Public/releases/latest/download/Codex-Crew-Linux-x64.AppImage) | Save the file, enable **Allow executing file as program** in Properties → Permissions, then double-click it. |
+| Apple Silicon | [Mac ZIP](https://github.com/Jimbomanus/Codex-Crew-Public/raw/refs/heads/main/releases/Codex-Crew-macOS-arm64.zip) | Unzip and drag the app into Applications. |
+| Browser | [Offline demo](https://github.com/Jimbomanus/Codex-Crew-Public/raw/refs/heads/main/releases/Codex-Crew-Demo.html) | Download the HTML and open it locally. Scripted activity only. |
+
+Windows and Linux downloads are unsigned. The Mac app is ad-hoc signed and has not been notarized. See [release files and checksums](https://github.com/Jimbomanus/Codex-Crew-Public/releases/latest). These are preview builds. Interactive installation and desktop behavior still need testing on physical Windows and Linux systems.
+
+**First launch** — Click the status badge to open Crew, then choose **Open office**. Try **Demo lab** if no local Codex sessions are available. On Linux, Crew starts near the screen edge. Window placement, click-through, tray support and shortcuts depend on your desktop environment, especially under Wayland.
+
+**Linux troubleshooting** — If double-clicking a DEB opens an archive manager, choose Open With → Software Install, or run `sudo apt install ./Codex-Crew-Linux-x64.deb` in the download folder. If AppImage reports a missing FUSE library, use your distribution’s FUSE 2 compatibility package or the DEB. Keep the application sandbox enabled.
+
+**Uninstall** — On Windows use Settings → Apps → Installed apps. On Linux remove the installed package in your software manager or delete the portable AppImage after quitting.
 
 ## Shortcuts and resizing
 
-On a Mac use **⌘ Shift C** to show or hide Crew, **⌘ Shift O** for the office, **⌘ Shift I** for the inspector and **⌘ Shift D** to switch between demo and live. Windows uses Ctrl in place of Command. These are global while Crew is running. The Mac menu marks shortcuts that could not be registered. Quit any older copy before launching another build.
+On a Mac use **⌘ Shift C** to show or hide Crew, **⌘ Shift O** for the office, **⌘ Shift I** for the inspector and **⌘ Shift D** to switch between demo and live. Windows and Linux use Ctrl in place of Command. These are global while Crew is running. The Mac menu marks shortcuts that could not be registered. Quit any older copy before launching another build.
 
 Drag the top-right grip on the crew or office outward to enlarge it. Drag the panel’s own grip to change its width and height independently. Settings includes Smaller, Larger and Reset sizes. The crew, compact strip and office remember separate scales. Integer scales give the sharpest results. The screen limits the final size.
 
@@ -67,7 +83,7 @@ Build products go next to the source directory. Quit an existing copy before rep
 - **Unexpected activity** — Select the intended thread. Short tools may already have finished when their animation plays. A test result is a classified command exit status. Individual test counts, exact current context, approvals, rate-limit incidents and connectivity transitions are not reliably available. The lab can preview more states than a live client emits.
 - **Placement** — Adjust the offset, switch to floating or use the menu bar to center. The overlay estimates the input position from the host window. It does not inspect the text field. The badge, character rectangles, open controls and office have interactive areas. Click-through changes at pointer sampling time. Brief overlaps are possible during movement. Hide when using controls directly behind them.
 - **App appears twice** — Quit the extra copy from its own Crew menu. The demo command deliberately opens a second instance.
-- **Windows** — See [Windows host notes](windows/README.md). No Windows installer was built or verified on this Mac. The browser demo also works independently of the desktop hosts.
+- **Windows and Linux** — See [desktop build notes](docs/installers.md). The browser demo also works independently of the desktop hosts.
 
 ## Remove
 
