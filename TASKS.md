@@ -1,0 +1,15 @@
+# Codex Crew release checklist
+- [x] Inspect desktop, CLI, hooks, app server schemas, session metadata and tooling
+- [x] Build a native transparent panel and prove live parent and child metadata
+- [x] Create and inspect original sprites, wardrobe, actions, transitions and particles
+- [x] Integrate hierarchy, inspector, placement, interaction and local preferences
+- [x] Build the office, standalone demonstrations and animation viewer
+- [x] Exercise lifecycle, rotation, privacy, rendering, UI and panel hit regions
+- [x] Record animation previews, screenshots and short performance measurements
+- [x] Build Apple Silicon application and assemble release documentation
+- [x] Add a separate Windows host, read-only adapter and NSIS build recipe
+- [ ] Validate Windows 11 installation, Win32 geometry and runtime behavior on Windows
+- [ ] Perform hands-on fullscreen, multi-display, login and long-duration energy testing
+- [ ] Verify combined helper-process resource consumption against the performance goals
+- [ ] Obtain distribution credentials for Developer ID signing and notarization
+- [ ] Revisit exact composer attachment and missing live events if supported APIs become available

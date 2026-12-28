@@ -1,0 +1,39 @@
+{
+  "name": "codex-crew-windows",
+  "productName": "Codex Crew",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Local Codex activity overlay for Windows 11",
+  "author": "Codex Crew",
+  "main": "main.cjs",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "electron .",
+    "demo": "electron . --demo",
+    "installer": "node stage.cjs && electron-builder --win nsis --x64 --publish never"
+  },
+  "dependencies": {
+    "koffi": "3.5.1"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.codexcrew.desktop",
+    "directories": { "output": "dist" },
+    "files": ["main.cjs", "preload.cjs", "feed.cjs", "win32.cjs"],
+    "asarUnpack": ["node_modules/koffi/**", "node_modules/@koffi/**", "node_modules/@septh/**"],
+    "extraResources": [{ "from": ".stage", "to": "crew" }],
+    "npmRebuild": false,
+    "win": {
+      "icon": ".stage/assets/Icon.png",
+      "artifactName": "Codex-Crew-Setup-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": false
+    }
+  }
+}
